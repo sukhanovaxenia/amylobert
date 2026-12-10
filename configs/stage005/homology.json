@@ -1,0 +1,43 @@
+{
+  "stage": "005",
+  "training_ready": false,
+  "diagnostic_only": true,
+  "biopython_version": "1.85",
+  "substitution_matrix": "BLOSUM62",
+  "gap_open": -10.0,
+  "gap_extend": -0.5,
+  "thresholds": [
+    0.3,
+    0.5,
+    0.7,
+    0.9,
+    1.0
+  ],
+  "metrics": [
+    "identity",
+    "similarity"
+  ],
+  "sequence_views": [
+    "raw",
+    "effective",
+    "union"
+  ],
+  "local_diagnostic_identity": 0.8,
+  "local_diagnostic_short_coverage": 0.8,
+  "local_edges_enabled": false,
+  "mandatory_edges": [
+    "shared_parent",
+    "shared_curated_family",
+    "same_observation",
+    "same_legacy_strict_block",
+    "identical_raw",
+    "identical_effective"
+  ],
+  "ties": "first optimal alignment in Biopython 1.85 with lexicographically sorted sequence orientation; additional optimum flagged",
+  "folds_assigned": false,
+  "family_policies": [
+    "parent_family",
+    "shared_ig_superfamily"
+  ],
+  "broad_family_policy_note": "Sensitivity scenario merges SMA and beta2-microglobulin through shared IPR007110/IPR036179/IPR013783 annotations, not a final split decision."
+}
