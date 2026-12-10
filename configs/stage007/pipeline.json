@@ -1,0 +1,203 @@
+{
+  "stage": "007",
+  "date": "2026-12-10",
+  "decision_threshold": 0.5,
+  "hyperparameter_tuning": false,
+  "threshold_tuning": false,
+  "calibration": false,
+  "imputation": "none_native_nan",
+  "scaler": "none",
+  "feature_selection": "predeclared source allowlist only; no data-driven selection",
+  "one_hot_vocabulary": "fit only on outer train; unseen category encodes all-zero categorical block and is logged",
+  "models": {
+    "stump_rule": {
+      "max_depth": 1,
+      "min_samples_leaf": 3,
+      "criterion": "gini",
+      "ccp_alpha": 0.01,
+      "random_state": 7,
+      "class_weight": null
+    },
+    "shallow_tree": {
+      "max_depth": 2,
+      "min_samples_leaf": 3,
+      "criterion": "gini",
+      "ccp_alpha": 0.01,
+      "random_state": 7,
+      "class_weight": null
+    }
+  },
+  "constant_reference": "constant_positive",
+  "views": [
+    "full",
+    "chemistry_sequence",
+    "conditions",
+    "missing_only",
+    "values_without_explicit_missing_flags"
+  ],
+  "features": [
+    {
+      "name": "sequence_length",
+      "source": "seq_effective",
+      "kind": "numeric",
+      "group": "chemistry_sequence",
+      "missing_source": null,
+      "derive": "length"
+    },
+    {
+      "name": "n_terminus",
+      "source": "n_terminus",
+      "kind": "categorical",
+      "group": "chemistry_sequence",
+      "missing_source": "n_terminus_is_missing",
+      "derive": null
+    },
+    {
+      "name": "c_terminus",
+      "source": "c_terminus",
+      "kind": "categorical",
+      "group": "chemistry_sequence",
+      "missing_source": "c_terminus_is_missing",
+      "derive": null
+    },
+    {
+      "name": "chem_disulfide_C25_C80",
+      "source": "chem_disulfide_C25_C80",
+      "kind": "numeric",
+      "group": "chemistry_sequence",
+      "missing_source": "chem_disulfide_C25_C80_is_missing",
+      "derive": null
+    },
+    {
+      "name": "chem_ile_13C_15N",
+      "source": "chem_ile_13C_15N",
+      "kind": "numeric",
+      "group": "chemistry_sequence",
+      "missing_source": "chem_ile_13C_15N_is_missing",
+      "derive": null
+    },
+    {
+      "name": "chem_phosphomimetic_substitutions",
+      "source": "chem_phosphomimetic_substitutions",
+      "kind": "numeric",
+      "group": "chemistry_sequence",
+      "missing_source": "chem_phosphomimetic_substitutions_is_missing",
+      "derive": null
+    },
+    {
+      "name": "ph",
+      "source": "ph",
+      "kind": "numeric",
+      "group": "conditions",
+      "missing_source": "ph_is_missing",
+      "derive": null
+    },
+    {
+      "name": "temperature_c",
+      "source": "temperature_c",
+      "kind": "numeric",
+      "group": "conditions",
+      "missing_source": "temperature_c_is_missing",
+      "derive": null
+    },
+    {
+      "name": "concentration_mass_mg_ml",
+      "source": "concentration_mass_mg_ml",
+      "kind": "numeric",
+      "group": "conditions",
+      "missing_source": "concentration_is_missing",
+      "derive": null
+    },
+    {
+      "name": "concentration_molar_um",
+      "source": "concentration_molar_um",
+      "kind": "numeric",
+      "group": "conditions",
+      "missing_source": "concentration_is_missing",
+      "derive": null
+    },
+    {
+      "name": "nacl_mm",
+      "source": "nacl_mm",
+      "kind": "numeric",
+      "group": "conditions",
+      "missing_source": "nacl_is_missing",
+      "derive": null
+    },
+    {
+      "name": "obs_time_min_h",
+      "source": "obs_time_min_h",
+      "kind": "numeric",
+      "group": "conditions",
+      "missing_source": "obs_time_numeric_is_missing",
+      "derive": null
+    },
+    {
+      "name": "obs_time_max_h",
+      "source": "obs_time_max_h",
+      "kind": "numeric",
+      "group": "conditions",
+      "missing_source": "obs_time_numeric_is_missing",
+      "derive": null
+    },
+    {
+      "name": "agitation_rpm",
+      "source": "agitation_rpm",
+      "kind": "numeric",
+      "group": "conditions",
+      "missing_source": "agitation_rpm_is_missing",
+      "derive": null
+    },
+    {
+      "name": "obs_time_type",
+      "source": "obs_time_type",
+      "kind": "categorical",
+      "group": "conditions",
+      "missing_source": "obs_time_is_missing",
+      "derive": null
+    },
+    {
+      "name": "seeding_category",
+      "source": "seeding_category",
+      "kind": "categorical",
+      "group": "conditions",
+      "missing_source": "seeding_is_missing",
+      "derive": null
+    },
+    {
+      "name": "agitation_category",
+      "source": "agitation_category",
+      "kind": "categorical",
+      "group": "conditions",
+      "missing_source": "agitation_is_missing",
+      "derive": null
+    }
+  ],
+  "extra_missing_flags": {
+    "conditions": [
+      "temperature_c_is_missing",
+      "concentration_is_missing",
+      "ionic_strength_is_missing",
+      "final_stock_solvent_fraction_is_missing"
+    ]
+  },
+  "metrics": {
+    "pr_auc": "trapezoidal area of precision_recall_curve",
+    "average_precision": "separate stepwise average_precision_score",
+    "single_class_undefined": [
+      "roc_auc",
+      "pr_auc",
+      "average_precision",
+      "balanced_accuracy"
+    ],
+    "single_class_reason": "single_class_test_set",
+    "pooling_keys": [
+      "contour",
+      "protocol",
+      "model",
+      "view"
+    ]
+  },
+  "fitted_pipeline_for_deployment": false,
+  "training_ready": false
+}
