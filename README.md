@@ -1,63 +1,76 @@
 # amylobert
 
-Первый пилот: экспериментально зарегистрированные amyloid_fibrils для определённого
-материала in vitro, при конкретных условиях и в заданном окне наблюдения.
+Пилот предсказывает экспериментально зарегистрированные amyloid_fibrils для
+конкретного материала in vitro, при известных условиях и в заданном окне наблюдения.
 Принят контракт 002; источник — замороженная AmyloDB 2026.12.03.graph1.
 
-После 005: **63 кандидата → 29 допущенных кандидатов → 30 опытных ветвей**
-(25 positive / 5 conditional_negative). Решения 004 не изменены.
-Условия и химия закодированы без импутации; рассчитаны 435 пар на raw/effective
-последовательностях, global/local — всего 1740 выравниваний.
+**После 006: 63 кандидата → 29 допущенных кандидатов → 30 опытных ветвей**
+(25 positive / 5 conditional_negative). Обе Ure2-ветви сохранены отдельно.
+Данные, химия, пропуски и решения 003/004/005 не изменены.
 
-**training_ready=false.** В базовом семейственном варианте 15 обязательных групп;
-в консервативном сценарии общего Ig-суперсемейства SMA/β2m — 14.
-Пять отрицательных опытов исходно находятся лишь в трёх группах.
-Сетка из 60 диагностических сценариев показывает зависимость связности от метрики,
-порога и определения семейства. При ряде правил исторические folds пересекают
-общие компоненты. Финальные folds и протокол оценки ещё не утверждены;
-обучение не проводилось.
+Утверждённый дополнительный фильтр: обе цепи ≥15 aa, покрытие каждой ≥80%,
+global identity ≥50%, полное прохождение по всем optimum; similarity не создаёт рёбер.
+Полностью проверены 4386 optimum для 1740 задач. Пять прошедших пар уже связаны
+обязательными правилами: новых рёбер и объединений нет, неоднозначных пар по фильтру нет.
+
+Группы: **15 group_primary**, **14 group_conservative_ig** (отдельный контроль
+sensitivity_ig_superfamily). Подготовлены **45** разбиений LOGO / GroupKFold(K=5) /
+LONGO и 1350 назначений train/test. В каждом train оба класса; в каждом сплите
+группы своего контура не пересекаются. Межконтурные пересечения основного варианта
+отмечены отдельно и не выдаются за отсутствие более широкой родственной связи.
+
+**split_audit_ready=true; training_ready=false.** Следующий этап — исполняемый
+pipeline модели с допустимыми пропусками, контрактом метрик и внутренним групповым
+подбором параметров, если он потребуется. Модель не обучалась. Нельзя выбирать
+протокол по лучшей метрике или считать повторные LOGO/LONGO независимыми опытами.
 
 ## Файлы
 
-- `scripts/stage005/` — кодирование, сравнения, отчёт и 25 тестов самопроверки.
-- `configs/stage005/homology.json` — явные параметры диагностической сетки.
-- `data/reviews/003/`, `data/reviews/004/` — неизменённые пакеты прошлых этапов.
-- `data/reviews/005/README.md` — научный отчёт, связность и вопросы руководителю.
-- `data/reviews/005/results/assay_review_005.tsv` — компактная таблица всех 30 опытов.
-- `data/reviews/005/results/features.tsv` и `feature_schema.json` — входы и схема;
-  метки, provenance и группы находятся в отдельных таблицах.
-- `data/reviews/005/input/` — исходные снимки, ручное структурированное кодирование
-  условий и проверка семейств, включая 15 снимков UniProt.
-- `data/reviews/005/SELFCHECK.md`, `FIXATION.md` — проверка и команды фиксации.
+- `scripts/stage005/`, `configs/stage005/` — неизменённое кодирование/диагностика 005.
+- `scripts/stage006/`, `configs/stage006/protocol.json` — полный аудит optimum,
+  утверждённые группы, разбиения, отчёт и 19 тестов самопроверки.
+- `data/reviews/003/`, `004/`, `005/` — неизменённая история и входы.
+- `data/reviews/006/PLAN.md`, `input/accepted_decisions.md` — план и принятые правила.
+- `data/reviews/006/README.md` — научный отчёт и ограничения.
+- `data/reviews/006/results/group_mapping.tsv` — оба group_id для 30 опытов.
+- `data/reviews/006/results/split_audit.tsv` — состав и баланс всех 45 сплитов.
+- `data/reviews/006/results/split_assignments.tsv` — каждое назначение train/test.
+- `data/reviews/006/results/held_out_group_report.tsv` — отдельный отчёт по группам.
+- `data/reviews/006/results/alternative_optima_pairs.tsv` — все 514 задач с альтернативами.
+- `data/reviews/006/SELFCHECK.md`, `FIXATION.md` — самопроверка и команды фиксации.
 
-Фактически предоставленный `PLAN_006.md` содержит план **005** и использован вместе
-с `TECHNICAL_005.md`; исходные файлы не переименованы. Их SHA записаны в input/baseline.json.
-Предыдущий README сохранён в input/README_before_005.md.
+Features остаются в 005; метки, группы, endpoint и provenance не входят в признаки.
+«Отрицательная» метка означает conditional_negative в конкретном опыте.
+Одноклассовые test-наборы допустимы и явно ограничивают метрики; они не получают
+фиктивный ROC-AUC=0. LOGO/GroupKFold дают полное OOF-покрытие, LONGO — только
+отрицательные группы со всеми их участниками.
 
-## Проверка и воспроизведение из этого каталога
+## Проверка и воспроизведение
 
-Требуются существующие пакеты 003/004 и соседний каталог
-`../amylodb/data/releases/amylodb-2026.12.03.graph1/`. Данные находятся локально
-и исключены из Git через `/data/`. Новые зависимости не устанавливались:
-используются стандартная библиотека и уже установленный Biopython 1.85.
-Код фиксирует версию выравнивателя; обновление версии требует новой проверки.
+Команды выполняются из корня amylobert. Требуются локальные пакеты прошлых этапов,
+код 005 и соседний `../amylodb/data/releases/amylodb-2026.12.03.graph1/`.
+Новые пакеты не устанавливались: Biopython 1.85, scikit-learn 1.9.0, NumPy 2.5.2.
+Данные и ревью исключены из Git через `/data/`; новый код не делает сетевых запросов.
 
 ```bash
+PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage006/test_006.py
 PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage005/test_005.py
-(cd data/reviews/005 && shasum -a 256 -c SHA256SUMS)
-shasum -a 256 -c data/reviews/005/PROJECT_SHA256SUMS
+(cd data/reviews/006 && shasum -a 256 -c SHA256SUMS)
+shasum -a 256 -c data/reviews/006/PROJECT_SHA256SUMS
 ```
 
-Тесты пересобирают результаты во временном каталоге и сравнивают байты.
-Для явной пересборки вычисляемых файлов текущего этапа:
+Для пересборки только текущих вычисляемых файлов:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage005/build_features_005.py
-PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage005/homology_005.py
-PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage005/report_005.py
+PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage006/alignments_006.py
+PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage006/splits_006.py
+PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage006/report_006.py
 ```
 
-Следующий этап 006: согласовать уровень семейства, метрику/порог/покрытие и
-групповой протокол оценки, затем проверить состав каждого split. Это ещё не
-обучение модели. Git-репозиторий не инициализировался; фиксацию и публикацию
-пользователь выполняет самостоятельно по отдельным командам.
+Корневой PLAN_006.md исторически содержит план **005** и не переименован.
+Прежний README сохранён в `data/reviews/006/input/README_before_006.md`:
+тест 006 проверяет историческую строку README из PROJECT_SHA256SUMS 005 по этому
+снимку. Остальные файлы 005 проверяются по исходным путям, сам манифест не меняется.
+
+Git-репозиторий создан пользователем. Коммиты и публикацию пользователь выполняет
+самостоятельно; команды подготовки diff и локального архива — в FIXATION.md этапа 006.

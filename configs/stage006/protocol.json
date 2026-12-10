@@ -1,0 +1,40 @@
+{
+  "stage": "006",
+  "date": "2026-12-10",
+  "group_primary": "parent_family",
+  "group_conservative_ig": "shared_ig_superfamily",
+  "conservative_role": "sensitivity_ig_superfamily",
+  "min_seq_len": 15,
+  "min_coverage_both": 0.8,
+  "min_global_identity": 0.5,
+  "use_similarity_for_edges": false,
+  "require_alt_optimum_consistency": true,
+  "sequence_views": [
+    "raw",
+    "effective"
+  ],
+  "view_combination": "either view fully passes; ambiguity in either eligible view blocks automatic sequence edge",
+  "alignment_mode_for_edges": "global",
+  "all_optima_required": true,
+  "enumeration_safety_cap": 100000,
+  "on_cap_exceeded": "fail closed; no truncation or readiness promotion",
+  "evaluation_modes": [
+    "LOGO",
+    "GroupKFold",
+    "LONGO"
+  ],
+  "k_folds": 5,
+  "shuffle": false,
+  "random_state": null,
+  "case_order": "sorted case_id",
+  "training_ready": false,
+  "labels_used_for_groupkfold": false,
+  "negative_groups": [
+    "SMA",
+    "hCT",
+    "hnRNPA1"
+  ],
+  "legacy_folds_used": false,
+  "endpoint_is_feature": false,
+  "imputation": "none"
+}
