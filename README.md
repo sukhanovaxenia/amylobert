@@ -4,9 +4,28 @@
 материала in vitro при заданных условиях и окне наблюдения. Источник — замороженная
 AmyloDB2026.12.03.graph1; принят контракт002.
 
-**После009: 63 кандидата → 29 допущенных кандидатов → 30 опытных ветвей**
+**После010: 63 кандидата → 29 допущенных кандидатов → 30 опытных ветвей**
 (25 positive /5 conditional_negative). Три отрицательные группы: hCT,SMA,hnRNPA1;
 15 основных /14 консервативных Ig-групп. **training_ready=false. Новых допусков нет.**
+
+## Результат010 — короткий список на проверке
+
+Строгий скрининг охватил6533records,218assays и34DEFER004/008. Среди10отрицательных
+assay по amyloid_fibrils пять уже в пилоте, четыре без определённого assayed material,
+один материал в списке: β2m54/LSFSKD. Он относится к существующей β2m-группе
+(β2m/SMA в conservative), а окно отрицательного EM не установлено. Новых независимых
+отрицательных групп0. Ни одна запись не допущена; SB/alpha-caseins остаются DEFER.
+
+3040отрицательных records содержат последовательность, но не связь с конкретным
+опытом; они сохранены для восстановления provenance. Это ограничение экспорта,
+не отсутствие отрицательных экспериментов в исходных базах. Референсные LALBA
+не подставлены вместо assayed sequences.
+
+Совместный граф72узлов включает все34DEFER и контроли009/010. Новый контекстный
+путь связывает отложенную INS-isolated-A с β2m через положительный инсулиновый
+контроль общей статьи. 2091пара остаётся неразрешённой по assayed sequences;
+число компонент известных рёбер не объявляется числом независимых групп.
+Подробный список передан Ксении для проверки; текущая когорта неизменна.
 
 ## Результат009
 
@@ -36,34 +55,34 @@ Ure2:354+13=367aa. Проверено concentration_is_missing в15/24 уник�
 не получил автоматического допуска. Будущая проверка требует новых независимых
 групп и заранее зафиксированного протокола, без тюнинга по просмотренному outer test.
 
-## Файлы и проверка009
+## Файлы и проверка010
 
-- scripts/stage009/audit_009.py и test_009.py — аудит/самопроверка без обучения.
-- configs/stage009/review_policy.json — неизменные критерии006 и ограничения009.
-- data/reviews/009/input/ — ручная экстракция, ссылки, локаторы, снимки входов.
-- data/reviews/009/results/report.md — научный отчёт с источниками и решениями.
-- data/reviews/009/FIXATION.md — команды фиксации относительно amylobert.
-- data/reviews/003–008 и прежний код/конфигурации — неизменные этапы.
+- scripts/stage010/ — детерминированный скрининг, граф, отчёт и самопроверка.
+- configs/stage010/screen_policy.json — согласованные фильтры без изменения006.
+- data/reviews/010/results/shortlist.tsv — список для проверки; report.md — отчёт.
+- data/reviews/010/input/ — источники, паспорт, журнал доступа, снимки входов.
+- data/reviews/010/FIXATION.md — команды локального архива и Git.
 
 Данные/отчёты и локальные архивы вне Git через /data/ и /.local/.
-Новые зависимости не нужны; требуются локальные пакеты003–008, прежний код и
-../amylodb/data/releases/amylodb-2026.12.03.graph1/.
+Необходимы локальные003–009, прежний код и соседний выпуск
+../amylodb/data/releases/amylodb-2026.12.03.graph1/. Новых зависимостей нет.
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage009/test_009.py
-(cd data/reviews/009 && shasum -a 256 -c SHA256SUMS)
-shasum -a 256 -c data/reviews/009/PROJECT_SHA256SUMS
+PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage010/test_010.py
+(cd data/reviews/010 && shasum -a 256 -c SHA256SUMS)
+shasum -a 256 -c data/reviews/010/PROJECT_SHA256SUMS
 ```
 
-Повтор аудита в новый каталог без перезаписи запечатанного пакета:
+Повтор без перезаписи запечатанного пакета:
 
 ```bash
 mkdir -p .local
-stage009_rerun=$(mktemp -d .local/stage009-rerun.XXXXXX)
-PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage009/audit_009.py --out "$stage009_rerun"
+stage010_rerun=$(mktemp -d .local/stage010-rerun.XXXXXX)
+PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage010/screen_010.py --out "$stage010_rerun"
 ```
 
-README008 сохранён в data/reviews/009/input/README_before_009.md; строка README
-в PROJECT_SHA256SUMS008 проверяется по этому снимку, остальные — по исходным путям.
-Исторические манифесты не пересчитывать. Модельный test007 не запускать для проверки
-без обучения. Commit/push выполняет Ксения.
+README009 сохранён в data/reviews/010/input/README_before_010.md; его строка
+PROJECT_SHA256SUMS009 проверяется по снимку, остальные — по исходным путям.
+Старые манифесты не пересчитывать. Модельный test007 не запускать для проверки
+без обучения. Commit/push выполняет Ксения. Обучение и training_ready=true
+в010 не разрешены.

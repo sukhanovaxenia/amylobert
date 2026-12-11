@@ -1,0 +1,33 @@
+{
+  "contextual_reference_alignments": "diagnostic_only; no automatic edge from an unverified assayed construct",
+  "date": "2026-12-11",
+  "defined_material_sequence_statuses": [
+    "complete_assayed_peptide",
+    "complete",
+    "reconstructed_domain"
+  ],
+  "frozen_decisions": [
+    "027:SB-pH2",
+    "027:alpha-caseins-acid"
+  ],
+  "independence_requires_complete_graph_audit": true,
+  "model_fit_performed": false,
+  "negative_label": "conditional_negative",
+  "record_label_alone_is_assay_evidence": false,
+  "reference_sequence_is_assayed_sequence": false,
+  "require_explicit_record_observation_join": true,
+  "sequence_rule": {
+    "enumeration_safety_cap": 100000,
+    "min_coverage_both": 0.8,
+    "min_global_identity": 0.5,
+    "min_seq_len": 15,
+    "require_alt_optimum_consistency": true,
+    "use_similarity_for_edges": false
+  },
+  "stage": "010",
+  "target_endpoint": "amyloid_fibrils",
+  "training_ready": false,
+  "unresolved_mixture_ids": [
+    "027:alpha-caseins-acid"
+  ]
+}
