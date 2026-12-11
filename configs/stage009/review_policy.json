@@ -1,0 +1,22 @@
+{
+  "article_policy": "same experimental article links contextual assays; citations/co_mentions/interactions alone are not grouping edges",
+  "candidate_ids": [
+    "027:SB-pH2",
+    "027:alpha-caseins-acid"
+  ],
+  "cohort_mutation_allowed": false,
+  "missing_sequence_policy": "unresolved; never substitute a parent reference or concatenate mixture components",
+  "model_fit_performed": false,
+  "potential_bridge_policy": "evaluate separately; do not promote uncertain protein identity to confirmed accession",
+  "review_date": "2026-12-11",
+  "sequence_rule": {
+    "enumeration_safety_cap": 100000,
+    "min_coverage_both": 0.8,
+    "min_global_identity": 0.5,
+    "min_seq_len": 15,
+    "require_alt_optimum_consistency": true,
+    "use_similarity_for_edges": false
+  },
+  "stage": "009",
+  "training_ready": false
+}
