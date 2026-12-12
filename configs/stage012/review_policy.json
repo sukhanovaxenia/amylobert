@@ -1,0 +1,38 @@
+{
+  "automatic_admission": false,
+  "date": "2026-12-12",
+  "expected_batch_counts": {
+    "pmid:10805776": 16,
+    "pmid:16537487": 242,
+    "pmid:8520484": 12
+  },
+  "expected_records": 270,
+  "graph_scope": "72 frozen010 nodes plus 270 catalogue records; diagnostic context graph, not certified assayed-material graph",
+  "model_fit_performed": false,
+  "publication_is_experimental_arm": false,
+  "required_review": [
+    "confirm source row and label meaning",
+    "defined assayed material and chemistry",
+    "direct negative morphology",
+    "same-arm observation window",
+    "conditions without imputation",
+    "joint graph with30 and both contours"
+  ],
+  "sequence_only_provenance_allowed": false,
+  "sequence_rule": {
+    "enumeration_safety_cap": 100000,
+    "min_coverage_both": 0.8,
+    "min_global_identity": 0.5,
+    "min_seq_len": 15,
+    "require_alt_optimum_consistency": true,
+    "use_similarity_for_edges": false
+  },
+  "source_identifiers": [
+    "pmid:16537487",
+    "pmid:10805776",
+    "pmid:8520484"
+  ],
+  "stage": "012",
+  "target_endpoint": "amyloid_fibrils",
+  "training_ready": false
+}
