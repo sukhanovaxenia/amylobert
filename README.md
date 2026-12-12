@@ -4,9 +4,29 @@
 материала in vitro при заданных условиях и окне наблюдения. Источник — замороженная
 AmyloDB2026.12.03.graph1; принят контракт002.
 
-**После010: 63 кандидата → 29 допущенных кандидатов → 30 опытных ветвей**
+**После011: 63 кандидата → 29 допущенных кандидатов → 30 опытных ветвей**
 (25 positive /5 conditional_negative). Три отрицательные группы: hCT,SMA,hnRNPA1;
 15 основных /14 консервативных Ig-групп. **training_ready=false. Новых допусков нет.**
+
+## Результат 011 — локальное восстановление provenance
+
+Проверены все 3040 отрицательных записей с цепью, отложенных в 010 из-за отсутствия
+assay-связи. SQLite сохранила ссылки, которых нет в records.tsv: 573 записи имеют
+один явный PMID, 15 — по два PMID без однозначной атрибуции, 2452 — без пригодного
+публикационного/опытного ключа. Новых record→assay связей не найдено.
+
+573 записи собраны в 25 публикационных очередей для проверки источника и паспорта.
+Это не подтверждённые отрицательные опыты и не независимые группы. Материал,
+морфологический endpoint, окно, условия и общий граф ещё требуют курации.
+
+Не приняты 27 структурных связей по совпадению цепей (22 записи), 895 имён моделей
+PEPTIDE.pdb и 623 соответствия родителей между каталогами. Источник отрицательной
+метки через них не переносился. Последовательности использованы только для
+стратификации: 2926 цепей <15 aa, 114 — 15–49 aa; 1119 уникальных строк, 3020 записей
+с повторяющейся строкой внутри очереди. Уникальность не определяет provenance.
+
+Проверены 21 артефакт выпуска, 53 таблицы и 19 представлений SQLite. Когорта,
+пакеты 003–010 и исходная AmyloDB неизменны; сеть, fit и оценка моделей не использовались.
 
 ## Результат010 — короткий список на проверке
 
@@ -55,34 +75,34 @@ Ure2:354+13=367aa. Проверено concentration_is_missing в15/24 уник�
 не получил автоматического допуска. Будущая проверка требует новых независимых
 групп и заранее зафиксированного протокола, без тюнинга по просмотренному outer test.
 
-## Файлы и проверка010
+## Файлы и проверка 011
 
-- scripts/stage010/ — детерминированный скрининг, граф, отчёт и самопроверка.
-- configs/stage010/screen_policy.json — согласованные фильтры без изменения006.
-- data/reviews/010/results/shortlist.tsv — список для проверки; report.md — отчёт.
-- data/reviews/010/input/ — источники, паспорт, журнал доступа, снимки входов.
-- data/reviews/010/FIXATION.md — команды локального архива и Git.
+- scripts/stage011/ — локальные связи, стратификация, отчёт и тесты.
+- configs/stage011/provenance_policy.json — правила принятия источников.
+- data/reviews/011/results/provenance_records.tsv — все 3040 статусов с основаниями.
+- data/reviews/011/results/source_review_queue.tsv и publication_batches.tsv — очередь.
+- data/reviews/011/results/report.md — примеры связей и ограничения.
+- data/reviews/011/FIXATION.md — локальный архив, Git и публикация Ксенией.
 
-Данные/отчёты и локальные архивы вне Git через /data/ и /.local/.
-Необходимы локальные003–009, прежний код и соседний выпуск
-../amylodb/data/releases/amylodb-2026.12.03.graph1/. Новых зависимостей нет.
+Данные/отчёты и архивы игнорируются через /data/ и /.local/. Нужны локальные
+пакеты 003–010, прежний код и ../amylodb/data/releases/amylodb-2026.12.03.graph1/.
+Используется стандартная библиотека; новые зависимости не устанавливались.
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage010/test_010.py
-(cd data/reviews/010 && shasum -a 256 -c SHA256SUMS)
-shasum -a 256 -c data/reviews/010/PROJECT_SHA256SUMS
+PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage011/test_011.py
+(cd data/reviews/011 && shasum -a 256 -c SHA256SUMS)
+shasum -a 256 -c data/reviews/011/PROJECT_SHA256SUMS
 ```
 
-Повтор без перезаписи запечатанного пакета:
+Повтор в новый каталог:
 
 ```bash
 mkdir -p .local
-stage010_rerun=$(mktemp -d .local/stage010-rerun.XXXXXX)
-PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage010/screen_010.py --out "$stage010_rerun"
+stage011_rerun=$(mktemp -d .local/stage011-rerun.XXXXXX)
+PYTHONDONTWRITEBYTECODE=1 /Users/kseniasuhanova/miniconda3/bin/python scripts/stage011/provenance_011.py --out "$stage011_rerun"
 ```
 
-README009 сохранён в data/reviews/010/input/README_before_010.md; его строка
-PROJECT_SHA256SUMS009 проверяется по снимку, остальные — по исходным путям.
-Старые манифесты не пересчитывать. Модельный test007 не запускать для проверки
-без обучения. Commit/push выполняет Ксения. Обучение и training_ready=true
-в010 не разрешены.
+Исторический README010 — data/reviews/011/input/README_before_011.md. Его строка
+PROJECT_SHA256SUMS010 проверяется по снимку, остальные — по исходным путям.
+Старые SHA не пересчитывать. Модельный test007 с обучением для этой проверки
+не запускать. Коммит/push выполняет Ксения.

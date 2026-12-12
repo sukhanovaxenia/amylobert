@@ -1,0 +1,23 @@
+{
+  "composite_record_key": [
+    "source_db",
+    "record_id"
+  ],
+  "date": "2026-12-12",
+  "model_filename_is_pdb": false,
+  "model_fit_performed": false,
+  "multi_reference_policy": "ambiguous; retain all cited identifiers without choosing an experiment",
+  "no_network_required": true,
+  "parent_crosswalk_policy": "parent_link_records is context only; no propagation of source or assay",
+  "parent_paper_is_record_source": false,
+  "resolved_meaning": "explicit unambiguous record-level source identifier or independently documented observation link; not pilot admission",
+  "sequence_match_is_provenance": false,
+  "stage": "011",
+  "strata_length_bounds": [
+    15,
+    50
+  ],
+  "target_n": 3040,
+  "target_stage010_status": "record_label_and_sequence_only_no_assay_link",
+  "training_ready": false
+}
