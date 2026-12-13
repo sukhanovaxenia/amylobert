@@ -1,0 +1,169 @@
+{
+  "checkpoints": [
+    {
+      "check_script": "scripts/stage013/checkpoints/step1_amylome/check_step1.py",
+      "manifest_sha256": "1310506c02908f4c4fb19e1674454533dfc92bd44742ef0a46916091cd9323e5",
+      "name": "step1_amylome",
+      "scripts": [
+        {
+          "frozen_file": "check_step1.py",
+          "frozen_sha256": "a0bb01da4a7512afacd814867078ea73c61cfa8386267b5e9497ffdde59ccca9",
+          "path": "scripts/stage013/checkpoints/step1_amylome/check_step1.py"
+        }
+      ]
+    },
+    {
+      "check_script": "scripts/stage013/checkpoints/step2_ache/check_step2.py",
+      "manifest_sha256": "aa29790fe0670be27777c076d33269e93f9f20d34c0794b4e861f4fe532d3e6f",
+      "name": "step2_ache",
+      "scripts": [
+        {
+          "frozen_file": "build_step2.py",
+          "frozen_sha256": "66091aaee833dc286c2c039d85761c9fea0784c6f24d9d087569060123c7eb00",
+          "path": "scripts/stage013/checkpoints/step2_ache/build_step2.py"
+        },
+        {
+          "frozen_file": "check_step2.py",
+          "frozen_sha256": "f5126a748e851ce0c2dd02ca2fbfddd9d754e8c2b3840e4ba5e0a5097536f2d3",
+          "path": "scripts/stage013/checkpoints/step2_ache/check_step2.py"
+        }
+      ]
+    },
+    {
+      "check_script": "scripts/stage013/checkpoints/step3_galectin7/check_step3.py",
+      "manifest_sha256": "6e9de55683f34adbf0d4475e670fc5277159d005bba7025ef3d8e27d65c8c816",
+      "name": "step3_galectin7",
+      "scripts": [
+        {
+          "frozen_file": "build_step3.py",
+          "frozen_sha256": "017bafc904efbdc2eb9999146447ba1f1b169bcfbe4a4e0bd1c5dc319aef14f9",
+          "path": "scripts/stage013/checkpoints/step3_galectin7/build_step3.py"
+        },
+        {
+          "frozen_file": "check_step3.py",
+          "frozen_sha256": "af29ed4f7d2ca802c66ed28c59c5b3f3e48b721b4e059244f524ef6b9f0a9aa0",
+          "path": "scripts/stage013/checkpoints/step3_galectin7/check_step3.py"
+        }
+      ]
+    },
+    {
+      "check_script": "scripts/stage013/checkpoints/step4_myoc/check_step4.py",
+      "manifest_sha256": "d08f9c56e59eea5e99b783c221f1be9a72bf14fa5297838374259d67e215c270",
+      "name": "step4_myoc",
+      "scripts": [
+        {
+          "frozen_file": "build_step4.py",
+          "frozen_sha256": "d40c963c84ba1e5cf9a37b908ac84d92fdded51d97fcf033b34e6b20007fdef9",
+          "path": "scripts/stage013/checkpoints/step4_myoc/build_step4.py"
+        },
+        {
+          "frozen_file": "check_step4.py",
+          "frozen_sha256": "840d1611d863218594b81b6d7499b90f57628c9b43e119beb9ce763a56cab1e4",
+          "path": "scripts/stage013/checkpoints/step4_myoc/check_step4.py"
+        }
+      ]
+    },
+    {
+      "check_script": "scripts/stage013/checkpoints/step5_waltz/check_step5.py",
+      "manifest_sha256": "984eb9a997cface55dae7425155fdf3cea5f9c067bb63d77d7c2861811fac1d3",
+      "name": "step5_waltz",
+      "scripts": [
+        {
+          "frozen_file": "build_step5.py",
+          "frozen_sha256": "94ea3dfbca4fb11e56f7cd63dcf9534d4bea3aeda8ca01fa4e628cb320645fd0",
+          "path": "scripts/stage013/checkpoints/step5_waltz/build_step5.py"
+        },
+        {
+          "frozen_file": "check_step5.py",
+          "frozen_sha256": "bcfe7a4b870f1240bc2ad16892b17fe05f086e70de3d9231812ea7749d0859a9",
+          "path": "scripts/stage013/checkpoints/step5_waltz/check_step5.py"
+        }
+      ]
+    },
+    {
+      "check_script": "scripts/stage013/checkpoints/step6_helix8520484/check_step6.py",
+      "manifest_sha256": "3f427d5c4572cc33eaf7c38b3d4ef89f5055201fdeba615fa9a6d7a31b0422a4",
+      "name": "step6_helix8520484",
+      "scripts": [
+        {
+          "frozen_file": "build_step6.py",
+          "frozen_sha256": "c3e08c31cfb62a2aeef0014958143ecdcfc3c8ea21632ca8b8bcbd4c20718c87",
+          "path": "scripts/stage013/checkpoints/step6_helix8520484/build_step6.py"
+        },
+        {
+          "frozen_file": "check_step6.py",
+          "frozen_sha256": "3229620434759fe0fb98fae1e5155fc06300587f9f4d80496a4116d28c14b8c0",
+          "path": "scripts/stage013/checkpoints/step6_helix8520484/check_step6.py"
+        }
+      ]
+    },
+    {
+      "check_script": "scripts/stage013/checkpoints/step7_stviie14691246/check_step7.py",
+      "manifest_sha256": "e3469d26a6b03ed570269ec41552f7e4b889dd0a12c364bed943105a78580955",
+      "name": "step7_stviie14691246",
+      "scripts": [
+        {
+          "frozen_file": "build_step7.py",
+          "frozen_sha256": "ba329a19a81a6ce6ecdcc5728228a0833f23f6bcf8d3682063610b20f218e8b5",
+          "path": "scripts/stage013/checkpoints/step7_stviie14691246/build_step7.py"
+        },
+        {
+          "frozen_file": "check_step7.py",
+          "frozen_sha256": "4d1f370782741e0d242006dded2e82dc66988a8b2ac2e97a7fa30099f5d1aa8d",
+          "path": "scripts/stage013/checkpoints/step7_stviie14691246/check_step7.py"
+        }
+      ]
+    },
+    {
+      "check_script": "scripts/stage013/checkpoints/step8_tau10805776/check_step8.py",
+      "manifest_sha256": "82e98e1875663636b631060631f7e99455e85256c13339dce354d18a21b59675",
+      "name": "step8_tau10805776",
+      "scripts": [
+        {
+          "frozen_file": "build_step8.py",
+          "frozen_sha256": "c0fcb4d9779294bdd4c14732909af02f4d3b18f878d9d689ac583ba112f67042",
+          "path": "scripts/stage013/checkpoints/step8_tau10805776/build_step8.py"
+        },
+        {
+          "frozen_file": "check_step8.py",
+          "frozen_sha256": "a158fb4f5280ecb959dadbc3e46b1a71a348ee9b7df5aa7c75219826fb74f0fa",
+          "path": "scripts/stage013/checkpoints/step8_tau10805776/check_step8.py"
+        }
+      ]
+    },
+    {
+      "check_script": "scripts/stage013/checkpoints/step9_insulin_b2m16537488/check_step9.py",
+      "manifest_sha256": "86aa0e9481c99562bf23cfa808d1a8dcd48fb1e755ceba20c3d9739bc2ca1591",
+      "name": "step9_insulin_b2m16537488",
+      "scripts": [
+        {
+          "frozen_file": "build_step9.py",
+          "frozen_sha256": "fd5b73ea3d86a96d06c15979503667f0226978e2ddfde2ded1e7675833a1b28a",
+          "path": "scripts/stage013/checkpoints/step9_insulin_b2m16537488/build_step9.py"
+        },
+        {
+          "frozen_file": "check_step9.py",
+          "frozen_sha256": "5c497ab7e7b2097e7eeecccf9c0f3d45dc302488573d39d5d3cd72cdadf70bef",
+          "path": "scripts/stage013/checkpoints/step9_insulin_b2m16537488/check_step9.py"
+        }
+      ]
+    }
+  ],
+  "cohort_experiments": 30,
+  "conditional_negative": 5,
+  "date": "2026-12-13",
+  "decisions_applied": false,
+  "model_fit_performed": false,
+  "new_admissions": 0,
+  "positive": 25,
+  "proposed_defer": 422,
+  "proposed_exclusions": 14,
+  "publication_scope": "code_configuration_README_only; data_and_sources_in_local_archive",
+  "readme_before013_sha256": "220689a9180ded24021b67de13bccc100453c8ff0f2e81e292f641d27d9eeb6d",
+  "readme_compatibility": "Historical checkpoint README hashes use finalization/input/README_before013.md; current README is checked separately by finalization/PROJECT_SHA256SUMS",
+  "review_events": 678,
+  "stage": "013",
+  "status": "review_pass_completed",
+  "training_ready": false,
+  "unique_reviewed_records": 436
+}
